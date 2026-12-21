@@ -226,21 +226,17 @@ Human reference scores and demographic metadata will not be included in the mode
 
 ## 9. Model Selection and Generation Settings
 
-The experiment will use an instruction-tuned, open-weight language model hosted in a Google Colab environment.
+The experiment use an instruction-tuned, open-weight language model hosted in a Google Colab environment.
 
 | Parameter | Configuration |
 |---|---|
-| Model | To be finalized during development |
+| Model | Qwen3.5-9B |
 | Inference framework | Hugging Face Transformers |
 | Decoding | Deterministic greedy decoding |
 | Sampling | Disabled |
-| Maximum input length | Initially planned at 4,096 tokens |
-| Quantization | To be determined based on available resources |
-| Batch size | To be determined through benchmarking |
-
-The selected model must support instruction-following and structured score generation.
-
-The exact model identifier, revision, context limit, generation configuration, and software environment will be documented before the main evaluation.
+| Maximum input length | 256K |
+| Quantization | 4-bit NormalFloat (NF4) with double quantization |
+| Batch size | 1 |
 
 The model and generation settings will remain fixed across experimental conditions.
 
@@ -323,6 +319,10 @@ Condition-specific failure rates will also be reported to identify potential sel
 9. Differences between the Full Rubric and Names Only conditions may reflect both rubric content and prompt length.
 
 10. Potential exposure of the selected model to publicly available ELLIPSE data during pretraining cannot be ruled out.
+
+11. The selected model may be affected by data contamination. 
+
+12. A model with lower contamination risk, Flan-UL2, whose pretraining corpus predates the public release of ELLIPSE, was considered but not evaluated because of insufficient computational resources.
 
 ## 14. Protocol Amendments
 
