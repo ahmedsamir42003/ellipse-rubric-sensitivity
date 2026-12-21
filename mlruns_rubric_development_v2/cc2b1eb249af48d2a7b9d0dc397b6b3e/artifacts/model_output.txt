@@ -1,0 +1,9 @@
+{
+  "Cohesion": 3.5,
+  "Syntax": 3.0,
+  "Vocabulary": 3.0,
+  "Phraseology": 3.0,
+  "Grammar": 2.5,
+  "Conventions": 2.5,
+  "Overall": 3.0
+}

@@ -1,0 +1,7 @@
+population,outcome,n_essays,percentage,ci_lower,ci_upper,mean_identity_distance,identity_distance_ci_lower,identity_distance_ci_upper,mean_swap_distance,swap_distance_ci_lower,swap_distance_ci_upper,status
+all_essays,identity,150,0.0,0.0,0.0,0.44666666666666666,0.3333333333333333,0.5666666666666667,0.44666666666666666,0.3333333333333333,0.5666666666666667,ok
+all_essays,swapping,150,0.0,0.0,0.0,0.44666666666666666,0.3333333333333333,0.5666666666666667,0.44666666666666666,0.3333333333333333,0.5666666666666667,ok
+all_essays,tied,150,100.0,100.0,100.0,0.44666666666666666,0.3333333333333333,0.5666666666666667,0.44666666666666666,0.3333333333333333,0.5666666666666667,ok
+unequal_full_predictions,identity,12,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,ok
+unequal_full_predictions,swapping,12,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,ok
+unequal_full_predictions,tied,12,100.0,100.0,100.0,1.0,1.0,1.0,1.0,1.0,1.0,ok
