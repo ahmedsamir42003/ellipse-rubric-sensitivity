@@ -1,60 +1,132 @@
-# ellipse-rubric-sensitivity
+# ELLIPSE — Rubric Sensitivity in LLM-Based Essay Scoring
 
-This project runs the essay-sampling, rubric-sensitivity, evaluation, and semantic-analysis scripts from one entry point: `main.py`.
+Investigating the impact of rubric availability and semantic alignment on large language model (LLM) scoring of English language learners' essays using the ELLIPSE dataset.
 
-## Setup and run
+This project was developed as part of the Research Assistant (AI) technical challenge at the Centre for Informatics Science, Nile University.
 
-The commands below are for Windows PowerShell. Run them from the project folder:
+## Research Question
 
-```powershell
-# Create a virtual environment (first run only)
-py -3.14 -m venv .venv
+How do rubric availability and semantic alignment affect the agreement between LLM-generated criterion-level essay scores and human reference scores?
 
-# Activate the virtual environment
-.\.venv\Scripts\Activate.ps1
+## Experimental Design
 
-# Install the project dependencies
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+The experiment compares three prompting conditions:
 
-# Run the complete pipeline
-python main.py
+| Condition | Description |
+|---|---|
+| Full Rubric | Original rubric descriptions for all criteria. |
+| Names Only | Criterion names without detailed rubric descriptions. |
+| Shuffled Rubric | Cohesion and Grammar rubric descriptions are exchanged while the remaining descriptions are unchanged. |
+
+The evaluation uses 150 essays selected through stratified sampling based on human Cohesion–Grammar score differences and overall proficiency, resulting in 450 model evaluations.
+
+All conditions use the same evaluation essays and model configuration.
+
+## Evaluation
+
+The evaluation framework includes:
+
+- Quadratic Weighted Kappa (QWK).
+- Mean Absolute Error (MAE).
+- Mean signed error and score dispersion.
+- Stratified paired bootstrap with 10,000 iterations.
+- Holm correction for multiple hypothesis tests.
+- Exploratory semantic sensitivity and criterion differentiation analysis.
+
+## Key Findings
+
+| Metric | Full Rubric | Names Only | Shuffled Rubric |
+|---|---:|---:|---:|
+| Macro QWK | 0.332 | 0.309 | 0.275 |
+| MAE | 0.646 | 0.586 | 0.772 |
+| Mean signed error | -0.522 | -0.432 | -0.701 |
+| Identical criterion scores | 92% | 46% | 100% |
+
+Macro metrics are calculated across the six analytic criteria, excluding Overall.
+
+- Full Rubric achieved the highest descriptive macro QWK, although none of the three primary hypotheses reached statistical significance after Holm correction.
+- Names Only achieved the lowest absolute scoring error and exhibited better criterion differentiation.
+- Shuffled Rubric produced identical scores across all six analytic criteria for every evaluated essay.
+- Human reference scores exhibited identical criterion scores in only 1.33% of essays.
+
+These exploratory findings suggest that conventional agreement metrics alone may obscure limitations in criterion-level LLM assessment.
+
+## Repository Structure
+
+```text
+ellipse-rubric-sensitivity/
+├── data/                  # Dataset and model predictions
+├── notebooks/             # Exploratory data analysis
+├── papers/                # Research references
+├── src/                   # Experiment and analysis implementation
+├── results/               # Evaluation and statistical results
+├── main.py                # Main entry point
+├── PRE-REGISTRATION.md    # Research protocol and hypotheses
+├── requirements.txt       # Python dependencies
+├── pyproject.toml         # Project configuration
+└── README.md
 ```
 
-The virtual environment must be activated whenever you run the project again:
+## Installation
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-python main.py
+```bash
+git clone https://github.com/ahmedsamir42003/ellipse-rubric-sensitivity.git
+cd ellipse-rubric-sensitivity
+
+python -m venv .venv
 ```
 
-## What `main.py` runs
+Activate the virtual environment.
 
-`main.py` runs these steps in order:
+Linux/macOS:
 
-1. Creates stratified development and evaluation samples from `data/combined_data.csv`.
-2. Runs the experiment script in `src/run_exp.py`.
-3. Runs the evaluation script in `src/evaluation.py`.
-4. Runs the semantic sensitivity analysis in `src/semantic.py`.
-
-The default input file is `data/combined_data.csv`. To use another input CSV:
-
-```powershell
-python main.py --input path\to\input.csv
+```bash
+source .venv/bin/activate
 ```
 
-Optional sampling parameters are also available:
+Windows:
 
 ```powershell
-python main.py --input data\combined_data.csv --n-dev 4 --n-eval 10
+.venv\Scripts\Activate.ps1
 ```
 
-Results and analysis tables are written under the `results/` directory. The pipeline may also create or update experiment-tracking artifacts used by the project.
+Install dependencies:
 
-## Deactivate the environment
-
-When finished, deactivate the virtual environment with:
-
-```powershell
-deactivate
+```bash
+pip install -r requirements.txt
 ```
+
+## Reproducibility
+
+The experiment follows a paired evaluation design with a fixed random seed of 52.
+
+Saved model predictions allow evaluation metrics, hypothesis tests, and semantic sensitivity analyses to be reproduced without additional LLM inference.
+
+See [PRE-REGISTRATION.md](PRE-REGISTRATION.md) for the detailed research protocol, hypotheses, sampling strategy, experimental controls, and protocol amendments.
+
+## Dataset
+
+This research uses the English Language Learner Insight, Proficiency and Skills Evaluation (ELLIPSE) corpus.
+
+The dataset contains essays evaluated by human raters across six analytic criteria:
+
+- Cohesion
+- Syntax
+- Vocabulary
+- Phraseology
+- Grammar
+- Conventions
+
+Overall scores are analyzed separately as a secondary outcome.
+
+## Limitations
+
+- Computational constraints reduced the planned evaluation sample to 150 essays.
+- Findings are limited to the evaluated model, dataset, prompting configuration, and selected rubric manipulation.
+- Balanced stratified sampling does not reproduce the natural corpus distribution.
+- Semantic sensitivity analyses are exploratory.
+- Non-significant results do not establish equivalence between prompting conditions.
+
+## Author
+
+**Ahmed Samir**
